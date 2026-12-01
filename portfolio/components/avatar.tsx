@@ -127,7 +127,7 @@ export default function AvatarStage({ state, mouth, embedded = true }: { state: 
         <directionalLight position={[2, 2, 2]} intensity={0.7} />
         <pointLight position={[-2, 2, 2]} intensity={0.4} />
         <Suspense fallback={null}>
-          <AvatarModel state={state} mouth={mouth} scale={embedded ? 0.6 : 1} positionY={embedded ? -0.48 : -1} />
+          <AvatarModel state={state} mouth={mouth} scale={embedded ? 0.82 : 1} positionY={embedded ? -0.72 : -1} />
         </Suspense>
       </Canvas>
     </div>

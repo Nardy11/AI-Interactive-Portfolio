@@ -45,7 +45,6 @@
   position:relative;
   z-index:2;
   padding:28px 28px 0;
-  max-width:420px;
 }
 .stageCopy h1{
   margin:0 0 10px;
@@ -65,7 +64,7 @@
 
 .avatar{
   position:absolute;
-  inset:64px 0 72px;
+  inset:96px 0 76px;
   z-index:1;
 }
 
@@ -339,7 +338,7 @@
   .stage{ min-height:460px; }
   .stageCopy{ padding:20px 20px 0; }
   .stageCopy p{ font-size:14px; }
-  .avatar{ inset:96px 0 72px; }
+  .avatar{ inset:84px 0 72px; }
   .stageBar{ left:14px; right:14px; bottom:14px; }
   .micBig{ flex:1; justify-content:center; }
   .chat{ height:520px; }

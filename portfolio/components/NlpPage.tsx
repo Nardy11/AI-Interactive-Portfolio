@@ -138,7 +138,6 @@ export default function NlpPage() {
           <section className={styles.stage} aria-label="3D assistant">
             <div className={styles.stageCopy}>
               <h1>Ask about my <span>work</span></h1>
-              <p>Type a question or use your voice. The assistant answers from my CV, projects and experience.</p>
             </div>
 
             <div className={styles.avatar}>
