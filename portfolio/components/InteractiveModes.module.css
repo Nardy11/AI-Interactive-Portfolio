@@ -164,7 +164,7 @@
   .panelFooter{grid-template-columns:1fr}
 }
 
-.virtualCursor{position:fixed;z-index:1150;width:18px;height:18px;border:2px solid #ff6666;border-radius:50%;box-shadow:0 0 0 4px rgba(255,76,76,.12),0 0 14px rgba(255,76,76,.65);pointer-events:none;transform:translate(-50%,-50%);transition:left .08s linear,top .08s linear}
+.virtualCursor{position:fixed;z-index:2147483000;width:22px;height:22px;border:2px solid #ff6666;border-radius:50%;box-shadow:0 0 0 4px rgba(255,76,76,.14),0 0 14px rgba(255,76,76,.65);pointer-events:none;transform:translate(-50%,-50%);transition:transform .12s ease,background-color .12s ease}.virtualCursorPressed{transform:translate(-50%,-50%) scale(.72);background:rgba(255,102,102,.85)}.virtualCursorScroll{width:24px;height:46px;border-radius:14px;transition:height .12s ease,border-width .12s ease}.virtualCursorUp{border-top-width:6px}.virtualCursorDown{border-bottom-width:6px}
 
 
 /* Final camera-status badge: lighter, readable, and consistent in both themes. */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider"
+import CVModeProvider from "@/components/CVModeProvider";
 
 // Display: Archivo — engineered, tight, holds a big headline without decoration.
 const archivo = Archivo({
@@ -47,7 +48,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <CVModeProvider>{children}</CVModeProvider>
         </ThemeProvider>
 
       </body>

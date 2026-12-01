@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import HandTrackingMouse, { HandTrackingHandle } from "./cv1";
+import HandTrackingMouse, { HandCursor, HandTrackingHandle } from "./cv1";
 import AvatarOverlay from "./avatar";
 import { ArrowRight, BrainCircuit, CheckCircle2, CircleDot, Cpu, Download, Github, Hand, Layers3, Linkedin, Mail, Moon, Server, Sparkles, Sun, X } from "lucide-react";
 import styles from "./Hero.module.css";
@@ -46,7 +46,11 @@ function CVPage({ dark, setDark }: { dark: boolean; setDark: React.Dispatch<Reac
   const [camera, setCamera] = useState(false);
   const [hand, setHand] = useState(false);
   const [tracking, setTracking] = useState(false);
-  const [cursor, setCursor] = useState({ x: 50, y: 50 });
+  const [cursor, setCursor] = useState<HandCursor | null>(null);
+  // the decorative dot in the preview box mirrors the real cursor as a percentage of the window
+  const pct = cursor && typeof window !== "undefined"
+    ? { x: (cursor.x / window.innerWidth) * 100, y: (cursor.y / window.innerHeight) * 100 }
+    : { x: 50, y: 50 };
   useEffect(() => {
     handRef.current?.startCamera();
     return () => handRef.current?.stopCamera();
@@ -62,6 +66,7 @@ function CVPage({ dark, setDark }: { dark: boolean; setDark: React.Dispatch<Reac
       onHandStatusChange={setHand}
       onCursorMove={setCursor}
     />
+    {hand && cursor && <span className={`${styles.pageCursor} ${cursor.pressed ? styles.pageCursorPressed : ""}`} style={{ left: cursor.x, top: cursor.y }} aria-hidden="true" />}
     <main className={styles.modeMain}>
       <section className={styles.modeIntro}>
         <span className={styles.modeKicker}>COMPUTER VISION MODE</span>
@@ -74,7 +79,7 @@ function CVPage({ dark, setDark }: { dark: boolean; setDark: React.Dispatch<Reac
         <div className={styles.cvVisual}>
           <div className={styles.cvGrid}/>
           <div className={styles.cvOrb}/>
-          <div className={styles.cvCursor} style={{left: `${cursor.x}%`,top: `${cursor.y}%`}}><CircleDot size={22}/></div>
+          <div className={styles.cvCursor} style={{left: `${pct.x}%`,top: `${pct.y}%`}}><CircleDot size={22}/></div>
           <div className={styles.cvVisualLabel}><span/><b>LIVE HAND TRACKING</b><small>Move your hand to control the pointer</small></div>
         </div>
         <aside className={styles.cvPanelModern}>

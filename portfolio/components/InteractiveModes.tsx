@@ -13,7 +13,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import HandTrackingMouse, { HandTrackingHandle } from "./cv1";
+import HandTrackingMouse, { HandCursor, HandTrackingHandle } from "./cv1";
 import styles from "./InteractiveModes.module.css";
 import { askAssistant } from "@/lib/assistant";
 
@@ -32,7 +32,7 @@ export default function InteractiveModes({
   const [hand, setHand] = useState(false);
   const [tracking, setTracking] = useState(false);
   const [cameraStarting, setCameraStarting] = useState(false);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
+  const [cursor, setCursor] = useState<HandCursor | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -94,9 +94,21 @@ export default function InteractiveModes({
               }
             }}
             onHandStatusChange={setHand}
+            onCursorMove={setCursor}
           />
 
-          <span className={styles.virtualCursor} style={{ left: cursor.x, top: cursor.y }} aria-hidden="true" />
+          {hand && cursor && (
+            <span
+              className={[
+                styles.virtualCursor,
+                cursor.pressed ? styles.virtualCursorPressed : "",
+                cursor.scrolling ? styles.virtualCursorScroll : "",
+                cursor.scroll === -1 ? styles.virtualCursorUp : cursor.scroll === 1 ? styles.virtualCursorDown : "",
+              ].join(" ")}
+              style={{ left: cursor.x, top: cursor.y }}
+              aria-hidden="true"
+            />
+          )}
 
           <aside className={styles.cvPanel} aria-label="Computer Vision Mode">
             <div className={styles.panelHeader}>

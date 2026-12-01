@@ -1,7 +1,8 @@
 "use client";
 import type { ReactNode } from "react";
 import { BrainCircuit, Download, Github, Hand, Linkedin, Mail, Moon, Search, Sun } from "lucide-react";
-import InteractiveModes, { InteractiveMode } from "./InteractiveModes";
+import type { InteractiveMode } from "./InteractiveModes";
+import { useInteractiveMode } from "./CVModeProvider";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./PortfolioPages.module.css";
@@ -121,14 +122,14 @@ export function PageFrame({
   interactive?: boolean;
   variant?: "default" | "dashboard";
 }) {
-  const [mode, setMode] = useState<InteractiveMode>("none");
+  // CV Mode state is shared by every page (see CVModeProvider in the root layout)
+  const { mode, setMode } = useInteractiveMode();
 
   return (
     <div className={styles.page}>
       <SiteHeader active={active} interactive={interactive} mode={mode} onModeChange={setMode} />
       {children}
       <Footer variant={variant} />
-      <InteractiveModes mode={mode} onModeChange={setMode} />
     </div>
   );
 }
