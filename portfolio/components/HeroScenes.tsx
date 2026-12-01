@@ -200,7 +200,7 @@ export function JourneyScene({ milestones }: { milestones: Milestone[] }) {
 
       <div
         key={shown}
-        className={`${styles.stopCard} ${ax > 55 ? styles.stopCardLeft : ""} ${ay < 40 ? styles.stopCardBelow : ""}`}
+        className={`${styles.stopCard} ${ax < 35 ? styles.stopCardRight : ax > 65 ? styles.stopCardLeft : ""} ${ay < 40 ? styles.stopCardBelow : ""}`}
         style={{ left: `${ax}%`, top: `${ay}%` }}
       >
         <b>{m.title}</b>

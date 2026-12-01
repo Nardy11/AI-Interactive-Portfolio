@@ -32,7 +32,7 @@ const projects = [
     tags: ["Python", "YOLOv8", "ROS", "OpenCV"],
   },
   {
-    image: "/ML.png",
+    image: "/projects/gold-price.png",
     category: "Machine Learning",
     icon: Sparkles,
     title: "Gold Price Prediction",
@@ -40,7 +40,7 @@ const projects = [
     tags: ["Python", "Scikit-learn", "XGBoost"],
   },
   {
-    image: "/ESG&.png",
+    image: "/projects/climate-edge.png",
     category: "Mobile App",
     icon: Smartphone,
     title: "Environment Management App",
@@ -48,12 +48,12 @@ const projects = [
     tags: ["Flutter", "Firebase", "Dart"],
   },
   {
-    image: "/nlp_assistant.png",
+    image: "/projects/ai-portfolio.png",
     category: "Web Development",
     icon: Code2,
     title: "AI Interactive Portfolio",
     description: "A modern portfolio with an NLP assistant and multiple navigation modes.",
-    tags: ["Next.js", "Tailwind", "OpenAI (embeddings)"],
+    tags: ["Next.js", "MediaPipe", "FastAPI"],
   },
 ];
 
