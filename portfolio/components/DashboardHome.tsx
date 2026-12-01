@@ -32,12 +32,12 @@ const projects = [
     tags: ["Python", "YOLOv8", "ROS", "OpenCV"],
   },
   {
-    image: "/projects/gold-price.png",
+    image: "/projects/heart-failure.png",
     category: "Machine Learning",
     icon: Sparkles,
-    title: "Gold Price Prediction",
-    description: "Time series forecasting using ML models and feature engineering.",
-    tags: ["Python", "Scikit-learn", "XGBoost"],
+    title: "Heart Failure Prediction",
+    description: "Explainable heart disease classifier with a model card and a live in-browser demo.",
+    tags: ["Python", "Scikit-learn", "Pandas"],
   },
   {
     image: "/projects/climate-edge.png",
