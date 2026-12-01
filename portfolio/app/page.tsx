@@ -26,7 +26,6 @@ export default function Landing() {
           scene="portrait"
           portrait={{ src: "/picprofile.png", alt: "Nardy Attalla", priority: true }}
           readout="home · 3 ways in"
-          note={<>Build. Learn.<br />Improve. Repeat.</>}
           quote={{ text: "Turning knowledge into real-world impact.", author: "Nardy Attalla" }}
         />
 

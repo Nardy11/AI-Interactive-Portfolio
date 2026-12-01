@@ -6,6 +6,14 @@ import Link from "next/link";
 import { ArrowRight, Download, UserRound, MapPin, GraduationCap, BriefcaseBusiness, Mail, Linkedin, Github, Globe2, BrainCircuit, Lightbulb, Users, Rocket } from "lucide-react";
 import { PageFrame } from "@/components/PortfolioPages";
 import PageHero, { HeroGhost, HeroPrimary } from "@/components/PageHero";
+import { AboutScene, type ProfileFact } from "@/components/HeroScenes";
+
+const PROFILE: ProfileFact[] = [
+  { icon: MapPin, label: "Based in", value: "Cairo, Egypt" },
+  { icon: BriefcaseBusiness, label: "Now", value: "Software Engineer, Poseidon X" },
+  { icon: GraduationCap, label: "Studied", value: "B.Sc. CSE, GUC (2025)" },
+  { icon: BrainCircuit, label: "Focus", value: "Computer vision, NLP, GenAI" },
+];
 import styles from "@/components/AboutExact.module.css";
 
 const values = [[BrainCircuit, "Continuous Learning", "I love learning new technologies and exploring how things work under the hood."],[Lightbulb, "Building Real Solutions", "Turning ideas into practical applications that solve real-world problems."],[Users, "Collaboration", "I enjoy working with people, sharing knowledge, and learning from different perspectives."],[Rocket, "Making an Impact", "I’m motivated by using technology to create meaningful and positive change."]] as const;
@@ -22,11 +30,8 @@ export default function About() {
         <HeroPrimary href="/full_stack_cv_edited.pdf" download><Download size={15} />Download CV</HeroPrimary>
         <HeroGhost href="/contact">Let&apos;s connect <ArrowRight size={15} /></HeroGhost>
       </>}
-      scene="skyline"
-      portrait={{ src: "/picprofile.png", alt: "Nardy Attalla", priority: true }}
+      visual={<AboutScene photo="/picprofile.png" name="Nardy Attalla" facts={PROFILE} />}
       readout="about · cairo, eg"
-      note={<>Curious learner.<br />Problem solver.<br />Builder.</>}
-      quote={{ text: "Nothing in life is to be feared, it is only to be understood.", author: "Marie Curie" }}
     />
 
     <section className={styles.storySection}><div className={styles.storyGrid}>

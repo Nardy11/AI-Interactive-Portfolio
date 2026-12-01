@@ -1,11 +1,45 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Github, Star } from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, Github, Search, Star, X } from "lucide-react";
 import { PageFrame } from "@/components/PortfolioPages";
 import PageHero, { HeroGhost, HeroPrimary } from "@/components/PageHero";
+import { CodeScene, type CodeFile } from "@/components/HeroScenes";
+
+/**
+ * The code typed in the hero frame. Edit freely: each entry becomes a tab,
+ * and the editor types it out, then moves to the next one.
+ */
+const HERO_CODE: CodeFile[] = [
+  {
+    name: "hand_cursor.ts",
+    code: `// pinch to click, measured against hand size
+const pinch = dist(thumbTip, indexTip) / handSize
+if (pinch < PINCH_ON && !wasPinching) {
+  click(cursor.x, cursor.y)
+}
+cursor = smooth(cursor, target, speed)`,
+  },
+  {
+    name: "retrieve.py",
+    code: `def search(question, k=5):
+    dense = index.search(embed(question), k * 2)
+    words = bm25.top_n(normalise_ar(question), k * 2)
+    fused = reciprocal_rank_fusion(dense, words)
+    return reranker.rank(question, fused)[:k]`,
+  },
+  {
+    name: "try_on.py",
+    code: `size = estimate_size(height_cm, weight_kg)
+fit = compare(size, outfit.sizes_in_stock)
+mask = clothes_mask(photo, hem=fit.hem_row)
+look = flux.inpaint(photo, mask, outfit, steps=4)
+assert safety_check(look)`,
+  },
+];
 import styles from "@/components/PortfolioPages.module.css";
 
 type Project = {
@@ -42,14 +76,35 @@ function GitHubLink({ children, className = "", ariaLabel, href = "https://githu
   return <a href={href} target="_blank" rel="noreferrer" className={className} aria-label={ariaLabel}>{children}</a>;
 }
 
-export default function Projects() {
+export default function ProjectsPage() {
+  // useSearchParams needs a Suspense boundary for static rendering
+  return <Suspense><Projects /></Suspense>;
+}
+
+function Projects() {
+  const router = useRouter();
+  const params = useSearchParams();
   const [filter, setFilter] = useState("All");
   const [sort, setSort] = useState("latest");
+  const [query, setQuery] = useState(params.get("q") ?? "");
+
+  // follow searches made from the header
+  useEffect(() => { setQuery(params.get("q") ?? ""); }, [params]);
+
+  const updateQuery = (value: string) => {
+    setQuery(value);
+    const term = value.trim();
+    router.replace(term ? `/projects?q=${encodeURIComponent(term)}` : "/projects", { scroll: false });
+  };
 
   const visible = useMemo(() => {
-    const filtered = filter === "All" ? projects : projects.filter((project) => project.cat === filter);
+    const term = query.trim().toLowerCase();
+    const byCategory = filter === "All" ? projects : projects.filter((project) => project.cat === filter);
+    const filtered = term
+      ? byCategory.filter((p) => [p.title, p.desc, p.cat, p.badge, ...p.tags].join(" ").toLowerCase().includes(term))
+      : byCategory;
     return [...filtered].sort((a, b) => sort === "latest" ? b.year - a.year : a.year - b.year);
-  }, [filter, sort]);
+  }, [filter, sort, query]);
 
   return (
     <PageFrame active="Projects">
@@ -67,10 +122,8 @@ export default function Projects() {
             { value: String(filters.length - 1), label: "Disciplines" },
             { value: "2024–26", label: "Active years" },
           ]}
-          scene="terminal"
+          visual={<CodeScene files={HERO_CODE} />}
           readout={`projects · ${projects.length} detected`}
-          note={<>Code. Learn.<br />Build. Repeat.</>}
-          quote={{ text: "Stay hungry. Stay foolish.", author: "Steve Jobs" }}
         />
 
         <section className={styles.projectsBrowser} aria-label="Project collection">
@@ -80,15 +133,34 @@ export default function Projects() {
                 <button key={item} type="button" className={item === filter ? styles.projectFilterActive : styles.projectFilter} onClick={() => setFilter(item)}>{item}</button>
               ))}
             </div>
+            <div className={styles.projectSearchBox}>
+              <Search size={15} aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => updateQuery(e.target.value)}
+                placeholder="Search by name or tool"
+                aria-label="Search projects"
+              />
+              {query && <button type="button" onClick={() => updateQuery("")} aria-label="Clear search"><X size={14} /></button>}
+            </div>
             <label className={styles.projectSort}>
               <span>Sort by:</span>
               <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort projects">
                 <option value="latest">Latest</option>
                 <option value="oldest">Oldest</option>
               </select>
-              <span className={styles.sortChevron}>⌄</span>
+              <ChevronDown size={14} className={styles.sortChevron} aria-hidden="true" />
             </label>
           </div>
+
+          {visible.length === 0 && (
+            <div className={styles.projectEmpty}>
+              <b>No projects match &ldquo;{query}&rdquo;</b>
+              <span>Try a tool like Python, Flutter or YOLOv8, or clear the search.</span>
+              <button type="button" onClick={() => { updateQuery(""); setFilter("All"); }}>Show all projects</button>
+            </div>
+          )}
 
           <div className={styles.projectGridExact}>
             {visible.map((project) => (

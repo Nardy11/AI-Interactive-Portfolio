@@ -313,3 +313,115 @@
 .miniTimeline:before{
   bottom:3px;
 }
+
+/* ============================================================
+   v2: globe without the black ring, calmer notes, layouts that
+   hold at every width (container queries size cards to their column)
+   ============================================================ */
+
+/* The photos of Earth have black space around the planet; zoom past it. */
+.earthImage{ background-size:122% !important; background-position:center !important; }
+:global(html[data-theme="light"]) .earthImage{
+  background-color:transparent;
+  box-shadow:inset 22px 0 44px rgba(255,255,255,.18), 0 18px 40px rgba(40,70,120,.14) !important;
+}
+
+.learningNote{
+  margin:0;
+  font-family:var(--font-body);
+  font-style:normal;
+  font-size:13px;
+  line-height:1.45;
+  transform:none;
+  color:var(--muted);
+}
+.projectOpen{ display:grid; place-items:center; width:32px; height:32px; border-radius:9px; color:var(--muted); }
+.projectOpen:hover{ color:var(--blue); background:color-mix(in srgb, var(--blue) 10%, transparent); }
+
+/* section headings: let the subtitle wrap instead of being clipped */
+.sectionHeadingCompact>div:first-child{ grid-template-rows:auto auto; row-gap:4px; }
+.sectionHeadingCompact p{ line-height:1.4; }
+.sectionHeadingCompact i{ grid-row:1 / span 2; height:100%; min-height:22px; }
+
+/* lower section: columns adapt to their own width */
+.lowerColumn{ container-type:inline-size; }
+.testimonialGrid{ grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); }
+.testimonial{ height:auto !important; min-height:0 !important; gap:12px; }
+.testimonial>p{ font-size:12.5px !important; line-height:1.55 !important; }
+.testimonial b{ font-size:12px !important; }
+.testimonial small{ font-size:11.5px !important; }
+.testimonial>div{ align-items:flex-start; }
+.testimonial img{ flex:none; }
+.opportunity{ height:auto !important; flex-wrap:wrap; row-gap:12px; padding:14px !important; }
+.opportunityCopy{ flex:1 1 200px; }
+.opportunityCopy b{ font-size:13px !important; }
+.opportunityCopy p{ font-size:12px !important; }
+@container (max-width:380px){
+  .opportunity>a{ flex:1 1 100%; justify-content:center; }
+  .skillCloud{ grid-template-columns:repeat(3,1fr); }
+}
+@container (max-width:300px){
+  .skillCloud{ grid-template-columns:repeat(2,1fr); }
+}
+
+@media (max-width:1320px){
+  .lowerGrid{ grid-template-columns:1fr 1fr; }
+  .lowerColumn:last-child{ grid-column:1 / -1; border-left:0 !important; border-top:1px solid var(--line-soft); padding:20px 0 24px !important; }
+  .lowerColumn:last-child .testimonialGrid{ grid-template-columns:1fr 1fr; }
+}
+
+/* hero visual: stack the pieces into a tidy grid instead of floating them */
+@media (max-width:1050px){
+  .hero,.heroGrid{ min-height:0 !important; }
+  .heroCopy{ padding:48px 0 24px !important; }
+  .heroVisual{
+    min-height:0 !important;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"photo quote" "photo stats" "photo note";
+    align-items:center;
+    gap:14px 28px;
+    padding:8px 0 40px;
+  }
+  .heroVisual > *{ position:static !important; transform:none !important; }
+  .portraitCard{ grid-area:photo; width:240px !important; min-height:0 !important; aspect-ratio:1; transform:rotate(-3deg) !important; }
+  .heroQuote{ grid-area:quote; width:auto !important; }
+  .heroQuote span{ text-align:left !important; }
+  .heroStats{ grid-area:stats; width:min(260px,100%) !important; }
+  .learningNote{ grid-area:note; }
+  .earth{ opacity:.55; }
+}
+@media (max-width:680px){
+  .heroVisual{ grid-template-columns:1fr 1fr; grid-template-areas:"photo stats" "quote quote" "note note"; gap:16px; }
+  .portraitCard{ width:100% !important; max-width:200px; }
+  .heroStats{ width:100% !important; }
+  .lowerGrid{ grid-template-columns:1fr !important; }
+  .lowerColumn{ padding:20px 0 !important; border-left:0 !important; }
+  .lowerColumn + .lowerColumn{ border-top:1px solid var(--line-soft) !important; }
+  .lowerColumn:last-child .testimonialGrid{ grid-template-columns:1fr; }
+  .projectGrid{ grid-template-columns:1fr !important; }
+}
+
+/* v2.1: between 1050 and 1320px the floating hero pieces overlap, so
+   give the hero visual its own grid there too (same as tablet). */
+@media (max-width:1320px) and (min-width:1051px){
+  .heroGrid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:32px; }
+  .heroVisual{
+    min-height:0 !important;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"photo quote" "photo stats" "photo note";
+    align-items:center;
+    gap:12px 24px;
+    padding:20px 0;
+  }
+  .heroVisual > *{ position:static !important; transform:none !important; }
+  .portraitCard{ grid-area:photo; width:200px !important; min-height:0 !important; aspect-ratio:1; transform:rotate(-3deg) !important; }
+  .heroQuote{ grid-area:quote; width:auto !important; }
+  .heroQuote span{ text-align:left !important; }
+  .heroStats{ grid-area:stats; width:min(220px,100%) !important; }
+  .learningNote{ grid-area:note; }
+  .earth{ opacity:.35; }
+}
+.primaryButton,.secondaryButton{ white-space:nowrap; }
+.heroActions{ flex-wrap:wrap; row-gap:12px; }

@@ -1,1 +1,5 @@
-import Hero from "@/components/Hero"; export default function NLPMode(){return <Hero initialMode="nlp"/>;}
+import NlpPage from "@/components/NlpPage";
+
+export default function NLPMode() {
+  return <NlpPage />;
+}

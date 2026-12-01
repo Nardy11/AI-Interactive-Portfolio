@@ -42,8 +42,10 @@ export type PageHeroProps = {
   quote?: { text: ReactNode; author: string };
   /** Handwritten-style aside, pinned to the top of the frame. */
   note?: ReactNode;
-  /** The scene drawn inside the frame. */
-  scene: HeroScene;
+  /** A built-in CSS scene drawn inside the frame. */
+  scene?: HeroScene;
+  /** Custom content for the frame (see HeroScenes.tsx). Replaces `scene`. */
+  visual?: ReactNode;
   /** Optional cut-out photo laid over the scene. */
   portrait?: { src: string; alt: string; priority?: boolean };
   /** Mono readout printed on the frame, e.g. "about · 01". */
@@ -77,7 +79,7 @@ export function HeroGhost({ children, href, external }: { children: ReactNode; h
 }
 
 export default function PageHero({
-  eyebrow, title, lead, actions, stats, marks, facts, quote, note, scene, portrait, readout,
+  eyebrow, title, lead, actions, stats, marks, facts, quote, note, scene, visual, portrait, readout,
 }: PageHeroProps) {
   return (
     <section className={styles.hero}>
@@ -111,7 +113,9 @@ export default function PageHero({
         </div>
 
         <div className={styles.frame}>
-          <div className={`${styles.scene} ${SCENES[scene]}`} aria-hidden="true" />
+          {visual
+            ? <div className={styles.visual}>{visual}</div>
+            : <div className={`${styles.scene} ${scene ? SCENES[scene] : ""}`} aria-hidden="true" />}
 
           {portrait && (
             <Image

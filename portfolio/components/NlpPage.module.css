@@ -1,0 +1,352 @@
+/* Assistant page: the 3D avatar on the left, the conversation on the right.
+   Colours come from the site tokens in globals.css, so both themes follow. */
+
+.page{
+  min-height:calc(100dvh - 72px);
+  background:var(--ink);
+}
+
+.layout{
+  max-width:1440px;
+  margin:0 auto;
+  padding:32px var(--site-gutter) 48px;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);
+  gap:24px;
+  align-items:stretch;
+}
+
+/* ---------- stage ---------- */
+
+.stage{
+  position:relative;
+  min-height:640px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  background:
+    radial-gradient(60% 50% at 50% 58%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%),
+    var(--panel-2);
+  isolation:isolate;
+}
+.stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size:48px 48px;
+  opacity:.6;
+  z-index:-1;
+}
+
+.stageCopy{
+  position:relative;
+  z-index:2;
+  padding:28px 28px 0;
+  max-width:420px;
+}
+.stageCopy h1{
+  margin:0 0 10px;
+  font-size:clamp(2rem, 3.4vw, 2.75rem);
+  line-height:1.05;
+  letter-spacing:-.03em;
+  font-weight:700;
+  color:var(--text);
+}
+.stageCopy h1 span{ color:var(--blue); }
+.stageCopy p{
+  margin:0;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.avatar{
+  position:absolute;
+  inset:64px 0 72px;
+  z-index:1;
+}
+
+.stageBar{
+  position:absolute;
+  z-index:3;
+  left:20px;
+  right:20px;
+  bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:36px;
+  padding:0 14px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter:blur(8px);
+  font-size:13px;
+  font-weight:500;
+  color:var(--text);
+}
+.status i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--dim);
+}
+.status_listening i{ background:#e5484d; animation:pulse 1s ease-in-out infinite; }
+.status_thinking i{ background:var(--violet); animation:pulse 1.2s ease-in-out infinite; }
+.status_talking i{ background:var(--blue); animation:pulse .7s ease-in-out infinite; }
+.status_idle i{ background:#2fb37a; }
+@keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.45; transform:scale(.8); } }
+
+.micBig,.stopButton{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:44px;
+  padding:0 20px;
+  border-radius:22px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background-color .2s ease, border-color .2s ease, transform .15s ease, opacity .2s ease;
+}
+.micBig{
+  border:0;
+  color:#fff;
+  background:var(--blue);
+}
+.micBig:hover{ background:color-mix(in srgb, var(--blue) 86%, #000); }
+.micBig:active,.stopButton:active{ transform:scale(.97); }
+.micBig:disabled{ opacity:.5; cursor:not-allowed; }
+.micBig.micLive{ background:#e5484d; }
+.stopButton{
+  border:1px solid var(--line);
+  color:var(--text);
+  background:var(--panel);
+}
+
+/* ---------- chat ---------- */
+
+.chat{
+  min-height:640px;
+  max-height:calc(100dvh - 140px);
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--panel);
+  overflow:hidden;
+}
+
+.chatHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 16px 14px 20px;
+  border-bottom:1px solid var(--line-soft);
+}
+.chatHead h2{
+  margin:0;
+  font-size:16px;
+  font-weight:600;
+  color:var(--text);
+}
+
+.iconButton{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel-2);
+  color:var(--muted);
+  cursor:pointer;
+  transition:color .2s ease, border-color .2s ease;
+}
+.iconButton:hover,.iconButton[aria-pressed="true"]{ color:var(--blue); border-color:color-mix(in srgb, var(--blue) 45%, var(--line)); }
+
+.messages{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.empty{
+  margin:auto 0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+}
+.empty b{ font-size:16px; font-weight:600; color:var(--text); }
+.empty span{ font-size:14px; color:var(--muted); }
+.suggestions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+}
+.suggestions button{
+  padding:9px 14px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--panel-2);
+  color:var(--text);
+  font-size:13px;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .2s ease, color .2s ease;
+}
+.suggestions button:hover{ border-color:var(--blue); color:var(--blue); }
+
+.user,.assistant{
+  max-width:86%;
+  padding:11px 14px;
+  border-radius:14px;
+  font-size:14px;
+  line-height:1.55;
+  white-space:pre-wrap;
+  animation:rise .3s cubic-bezier(.22,.61,.36,1);
+}
+.user{
+  align-self:flex-end;
+  display:inline-flex;
+  align-items:baseline;
+  gap:6px;
+  background:var(--blue);
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+.user svg{ flex:none; opacity:.85; transform:translateY(1px); }
+.assistant{
+  align-self:flex-start;
+  background:var(--panel-2);
+  border:1px solid var(--line-soft);
+  color:var(--text);
+  border-bottom-left-radius:4px;
+}
+@keyframes rise{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+
+.typing{ display:inline-flex; gap:5px; padding:14px 16px; }
+.typing i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--dim);
+  animation:dot 1.1s ease-in-out infinite;
+}
+.typing i:nth-child(2){ animation-delay:.15s; }
+.typing i:nth-child(3){ animation-delay:.3s; }
+@keyframes dot{ 0%,80%,100%{ opacity:.3; transform:none; } 40%{ opacity:1; transform:translateY(-3px); } }
+
+.notice{
+  margin:0 16px 10px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid color-mix(in srgb, #e5484d 40%, var(--line));
+  background:color-mix(in srgb, #e5484d 8%, var(--panel));
+  color:var(--text);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.composer{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px;
+  border-top:1px solid var(--line-soft);
+}
+.composer input{
+  flex:1;
+  min-width:0;
+  height:46px;
+  padding:0 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel-2);
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.composer input::placeholder{ color:var(--dim); }
+.composer input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+.composerIcon,.sendButton{
+  flex:none;
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  cursor:pointer;
+  transition:background-color .2s ease, color .2s ease, opacity .2s ease, transform .15s ease;
+}
+.composerIcon{
+  border:1px solid var(--line);
+  background:var(--panel-2);
+  color:var(--muted);
+}
+.composerIcon:hover{ color:var(--blue); }
+.composerIcon.micLive{ background:#e5484d; border-color:#e5484d; color:#fff; }
+.sendButton{
+  border:0;
+  background:var(--blue);
+  color:#fff;
+}
+.composerIcon:disabled,.sendButton:disabled{ opacity:.45; cursor:not-allowed; }
+.composerIcon:active:not(:disabled),.sendButton:active:not(:disabled){ transform:scale(.95); }
+
+.srOnly{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width:1023px){
+  .layout{ grid-template-columns:1fr; padding:24px 24px 40px; }
+  .stage{ min-height:520px; }
+  .chat{ min-height:480px; max-height:none; height:560px; }
+}
+
+@media (max-width:640px){
+  .layout{ padding:16px 16px 32px; gap:16px; }
+  .stage{ min-height:460px; }
+  .stageCopy{ padding:20px 20px 0; }
+  .stageCopy p{ font-size:14px; }
+  .avatar{ inset:96px 0 72px; }
+  .stageBar{ left:14px; right:14px; bottom:14px; }
+  .micBig{ flex:1; justify-content:center; }
+  .chat{ height:520px; }
+  .messages{ padding:16px; }
+  .user,.assistant{ max-width:92%; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .status i,.typing i,.user,.assistant{ animation:none !important; }
+}

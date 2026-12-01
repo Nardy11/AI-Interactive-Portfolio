@@ -5,6 +5,17 @@ import Link from "next/link";
 import { ArrowRight, Award, BookOpen, BriefcaseBusiness, CalendarDays, Download, GraduationCap, MapPin, Plane, Target } from "lucide-react";
 import { PageFrame } from "@/components/PortfolioPages";
 import PageHero, { HeroGhost, HeroPrimary } from "@/components/PageHero";
+import { JourneyScene, type Milestone } from "@/components/HeroScenes";
+
+/** Stops on the hero route, oldest first. */
+const JOURNEY: Milestone[] = [
+  { year: "2021", title: "B.Sc. Computer Science & Engineering", org: "German University in Cairo" },
+  { year: "2024", title: "Flutter Developer Intern", org: "ESG & Company, then GUC" },
+  { year: "2024", title: "Graduation project mentorship", org: "Valeo (CPAC)" },
+  { year: "2025", title: "Machine Learning Program", org: "ReDI School, Germany (remote)" },
+  { year: "2025", title: "Operations Engineer L1", org: "Huawei Technologies" },
+  { year: "2026", title: "Full-Stack / Software Engineer", org: "Poseidon X", now: true },
+];
 import styles from "@/components/PortfolioPages.module.css";
 
 type ExperienceItem = {
@@ -144,10 +155,8 @@ export default function Experience() {
             { icon: MapPin, title: "Based in", lines: <>Cairo, Egypt — open to roles worldwide</> },
             { icon: Target, title: "Goal", lines: <>Build impactful solutions with ML and software engineering</> },
           ]}
-          scene="ridge"
+          visual={<JourneyScene milestones={JOURNEY} />}
           readout={`experience · ${experiences.length} roles`}
-          note={<>Every step<br />counts.</>}
-          quote={{ text: "The best way to predict your future is to create it.", author: "Peter Drucker" }}
         />
 
         <section className={styles.experienceSection}>

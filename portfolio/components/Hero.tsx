@@ -2,10 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import HandTrackingMouse, { HandCursor, HandTrackingHandle } from "./cv1";
-import AvatarOverlay from "./avatar";
 import { ArrowRight, BrainCircuit, CheckCircle2, CircleDot, Cpu, Download, Github, Hand, Layers3, Linkedin, Mail, Moon, Server, Sparkles, Sun, X } from "lucide-react";
 import styles from "./Hero.module.css";
-import { askAssistant } from "@/lib/assistant";
 
 export type Mode = "cv" | "nlp";
 
@@ -95,41 +93,9 @@ function CVPage({ dark, setDark }: { dark: boolean; setDark: React.Dispatch<Reac
   </div>;
 }
 
-function NLPPage({ dark, setDark }: { dark: boolean; setDark: React.Dispatch<React.SetStateAction<boolean>> }) {
-  const [chatOpen, setChatOpen] = useState(true);
-  const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<{role:"user"|"assistant";text:string}[]>([]);
-  const [loading, setLoading] = useState(false);
-  const send = async () => {
-    const q = input.trim();
-    if (!q || loading) return;
-    setMessages(m => [...m, { role: "user", text: q }]);
-    setInput("");
-    setLoading(true);
-    const reply = await askAssistant(q);
-    setMessages(m => [...m, { role: "assistant", text: reply.text }]);
-    setLoading(false);
-  };
-  return <div className={styles.modePage}>
-    <ModeNavbar mode="nlp" dark={dark} setDark={setDark}/>
-    <main className={styles.modeMainNlp}>
-      <section className={styles.nlpModelStage}>
-        <div className={styles.modelBackdrop}><div/><div/></div>
-        <div className={styles.modelCopy}><span className={styles.modeKicker}>NLP ASSISTANT</span><h1>Ask about my <span>work.</span></h1><p>The 3D assistant stays visible while the conversation lives in its own workspace.</p></div>
-        <AvatarOverlay embedded/>
-        <div className={styles.modelStageFooter}><span><i/> Assistant ready</span><small>Ask about projects, skills, experience or technologies</small></div>
-      </section>
-      <aside className={`${styles.nlpWorkspace} ${chatOpen ? "" : styles.nlpWorkspaceClosed}`}>
-        {chatOpen ? <><div className={styles.nlpModernHead}><div><span>PORTFOLIO ASSISTANT</span><h2><BrainCircuit size={18}/> NLP Assistant</h2></div><button onClick={()=>setChatOpen(false)} aria-label="Close chat"><X size={17}/></button></div>
-          <div className={styles.nlpModernMessages}>{messages.length===0 && <div className={styles.nlpWelcome}><Sparkles size={25}/><b>What would you like to know?</b><span>Ask about my projects, skills, education or experience.</span><div><button onClick={()=>setInput("Tell me about your ML projects")}>ML projects</button><button onClick={()=>setInput("What technologies do you use?")}>Tech stack</button></div></div>}{messages.map((m,i)=><div key={i} className={m.role==="user"?styles.nlpUserModern:styles.nlpAssistantModern}>{m.text}</div>)}{loading&&<div className={styles.nlpAssistantModern}>Thinking…</div>}</div>
-          <div className={styles.nlpInputModern}><input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")send()}} placeholder="Ask anything about my portfolio…"/><button onClick={send} disabled={loading}><ArrowRight size={16}/></button></div>
-        </> : <button className={styles.openChatButton} onClick={()=>setChatOpen(true)}><BrainCircuit size={15}/> Open assistant</button>}
-      </aside>
-    </main>
-  </div>;
-}
-
 export default function Hero({ initialMode = "cv" }: { initialMode?: Mode }) {
   const [dark, setDark] = useTheme();
-  return initialMode === "cv" ? <CVPage dark={dark} setDark={setDark}/> : <NLPPage dark={dark} setDark={setDark}/>;
+  // The assistant now lives on its own page (components/NlpPage.tsx).
+  void initialMode;
+  return <CVPage dark={dark} setDark={setDark}/>;
 }

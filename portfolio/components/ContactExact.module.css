@@ -129,3 +129,71 @@ html[data-theme=light] .contactPage{
 .messageForm button svg{width:15px}
 [data-theme=light] .messageForm button{border-color:#6680d6;box-shadow:0 8px 18px rgba(60,92,255,.13)}
 @media(max-width:650px){.messageForm button{align-self:stretch}}
+
+/* ============================================================
+   CONTACT FORM v2: labels above fields, real validation, one field style
+   ============================================================ */
+.messageForm.cf{ padding:24px; border:1px solid var(--line); border-radius:14px; background:var(--panel); box-shadow:none; }
+.messageForm.cf h2{ font-size:20px; font-weight:600; color:var(--text); }
+.messageForm.cf > p{ margin:6px 0 18px; font-size:14px; line-height:1.6; color:var(--muted); }
+.cfGrid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.cfField{ display:grid; gap:6px; min-width:0; }
+.cfWide{ grid-column:1 / -1; }
+.messageForm.cf .cfField label{ font-size:13px; font-weight:500; color:var(--text); }
+.messageForm.cf .cfField input,
+.messageForm.cf .cfField textarea{
+  width:100%;
+  box-sizing:border-box;
+  margin:0;
+  padding:0 14px;
+  height:44px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel-2);
+  color:var(--text);
+  font:inherit;
+  font-size:14px;
+  outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.messageForm.cf .cfField textarea{ height:auto; min-height:132px; padding:12px 14px; line-height:1.55; resize:vertical; }
+.messageForm.cf .cfField input:focus,
+.messageForm.cf .cfField textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+.messageForm.cf .cfField [aria-invalid="true"]{ border-color:#d64545; }
+.cfError{ font-size:12.5px; color:#d64545; }
+.messageForm.cf .cfSubmit{
+  margin-top:18px;
+  width:auto;
+  height:44px;
+  padding:0 22px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:0;
+  border-radius:22px;
+  background:var(--blue);
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:none;
+}
+.messageForm.cf .cfSubmit:active{ transform:scale(.98); }
+.cfSent{
+  margin:14px 0 0;
+  padding:10px 12px;
+  border-radius:10px;
+  background:color-mix(in srgb, #2f9e6a 12%, var(--panel));
+  color:var(--text);
+  font-size:13px;
+  line-height:1.5;
+}
+.messageForm.cf .safeNote{ margin-top:14px; color:var(--dim); }
+@media (max-width:600px){
+  .cfGrid{ grid-template-columns:1fr; }
+  .messageForm.cf{ padding:18px; }
+  .messageForm.cf .cfSubmit{ width:100%; justify-content:center; }
+}

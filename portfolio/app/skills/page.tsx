@@ -20,6 +20,7 @@ import {
 } from "react-icons/si";
 import { PageFrame } from "@/components/PortfolioPages";
 import PageHero, { HeroGhost, HeroPrimary } from "@/components/PageHero";
+import { SkillsScene, type SkillArea } from "@/components/HeroScenes";
 import styles from "@/components/SkillsExact.module.css";
 
 type SkillItem = [IconComponent, string];
@@ -42,12 +43,6 @@ const technicalGroups: SkillGroup[] = [
     description: "Building modern and responsive web applications.",
     icon: Monitor,
     items: [[SiReact,"React"],[SiNextdotjs,"Next.js"],[SiNodedotjs,"Node.js"],[SiExpress,"Express"],[SiTailwindcss,"Tailwind CSS"],[SiHtml5,"HTML/CSS"]],
-  },
-  {
-    title: "Backend & APIs",
-    description: "Building APIs, services and database-backed applications.",
-    icon: ServerCog,
-    items: [[SiNodedotjs,"Node.js"],[SiTypescript,"NestJS"],[Code2,"FastAPI"],[SiMysql,"PostgreSQL"],[Code2,"Supabase"],[Code2,"MongoDB"],[Code2,"REST APIs"]],
   },
   {
     title: "Backend & APIs",
@@ -79,6 +74,16 @@ const technicalGroups: SkillGroup[] = [
     icon: ServerCog,
     items: [[SiGit,"Git"],[SiDocker,"Docker"],[SiLinux,"Linux"],[SiAmazon,"AWS"],[SiTerraform,"Terraform"],[Code2,"VS Code"],[SiGithub,"GitHub Actions"],[SiPostman,"Postman"],[Gauge,"k6"]],
   },
+];
+
+/** The six areas shown in the hero, each with the tools I use there. */
+const HERO_AREAS: SkillArea[] = [
+  { name: "Computer Vision", icon: Eye, tools: ["OpenCV", "YOLOv8", "MediaPipe", "ROS"] },
+  { name: "Machine Learning", icon: BrainCircuit, tools: ["PyTorch", "TensorFlow", "Scikit-learn"] },
+  { name: "Web", icon: Monitor, tools: ["React", "Next.js", "TypeScript", "Tailwind"] },
+  { name: "Backend & APIs", icon: ServerCog, tools: ["NestJS", "FastAPI", "PostgreSQL", "MongoDB"] },
+  { name: "Mobile", icon: Smartphone, tools: ["Flutter", "Firebase", "React Native"] },
+  { name: "DevOps", icon: Gauge, tools: ["Docker", "AWS", "Terraform", "GitHub Actions"] },
 ];
 
 const roadmap = [
@@ -122,10 +127,8 @@ export default function SkillsPage() {
             <HeroPrimary href="/projects">See them in use <ArrowRight size={15} /></HeroPrimary>
             <HeroGhost href="/full_stack_cv_edited.pdf" external><Download size={15} /> Download CV</HeroGhost>
           </>}
-          scene="constellation"
+          visual={<SkillsScene center="ML Engineer" areas={HERO_AREAS} />}
           readout="skills · 6 domains"
-          note={<>Same engineer.<br />Bigger possibilities.</>}
-          quote={{ text: "Nothing in life is to be feared, it is only to be understood.", author: "Marie Curie" }}
         />
 
         <section className={styles.technicalSection}>

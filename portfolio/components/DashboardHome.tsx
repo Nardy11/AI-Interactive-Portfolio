@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   BrainCircuit,
   BriefcaseBusiness,
   ChevronLeft,
@@ -160,12 +161,7 @@ export default function DashboardHome() {
               </div>
 
               <div className={styles.heroVisual}>
-                <div className={styles.learningNote}>
-                  <span>Always</span>
-                  <span>learning,</span>
-                  <span>always building.</span>
-                  <i />
-                </div>
+                <p className={styles.learningNote}>Always learning,<br />always building.</p>
 
                 <div className={styles.portraitCard}>
                   <Image
@@ -179,7 +175,7 @@ export default function DashboardHome() {
 
                 <div className={styles.heroQuote}>
                   <p>“Stay hungry.<br />Stay foolish.”</p>
-                  <span>— Steve Jobs</span>
+                  <span>Steve Jobs</span>
                 </div>
 
                 <div className={styles.heroStats}>
@@ -221,7 +217,7 @@ export default function DashboardHome() {
                         {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
                       </div>
                       <Link href="/projects" className={styles.projectOpen} aria-label={`Open ${project.title}`}>
-                        ↗
+                        <ArrowUpRight size={18} />
                       </Link>
                     </div>
                   </article>
@@ -276,7 +272,6 @@ export default function DashboardHome() {
                 <div className={styles.learningCard}>
                   <div className={styles.learningHeader}>
                     <b>Currently Learning</b>
-                    <span>⌁</span>
                   </div>
                   <div className={styles.learningItems}>
                     {["Deep Learning", "MLOps", "RAG", "LLMs"].map((item) => (
@@ -297,7 +292,17 @@ export default function DashboardHome() {
                     <article className={styles.testimonial} key={item.name}>
                       <p>“{item.quote}”</p>
                       <div>
-                        <img src={item.image} alt={`${item.name} profile`} width={38} height={38} />
+                        <img
+                          src={item.image}
+                          alt=""
+                          width={38}
+                          height={38}
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            const fallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.name)}&background=4f8dff&color=fff&size=96`;
+                            if (img.src !== fallback) img.src = fallback;
+                          }}
+                        />
                         <span><b>{item.name}</b><small>{item.role}</small></span>
                       </div>
                     </article>
@@ -308,7 +313,7 @@ export default function DashboardHome() {
                   <div className={styles.opportunityIcon}><Code2 size={22} /></div>
                   <div className={styles.opportunityCopy}>
                     <b>Let&apos;s Build Something Amazing Together</b>
-                    <p>I&apos;m open to internships, collaborative projects, and<br />full-time opportunities.</p>
+                    <p>I&apos;m open to internships, collaborative projects and full-time roles.</p>
                   </div>
                   <Link href="/contact">Get in Touch <ArrowRight size={13} /></Link>
                 </div>
